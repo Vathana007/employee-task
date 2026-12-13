@@ -63,9 +63,21 @@ class User extends Authenticatable
 
     public function hasRole(string ...$roles): bool
     {
-        $normalizedRoles = array_map(fn (string $role) => strtolower($role), $roles);
+        $normalizedRoles = array_map(function (string $role): string {
+            return strtolower(str_replace([' ', '-', '_'], '', $role));
+        }, $roles);
 
-        return in_array($this->roleName(), $normalizedRoles, true);
+        $currentRole = strtolower(str_replace([' ', '-', '_'], '', $this->roleName()));
+
+        if (in_array($currentRole, $normalizedRoles, true)) {
+            return true;
+        }
+
+        if ($currentRole === 'superadmin' && in_array('admin', $normalizedRoles, true)) {
+            return true;
+        }
+
+        return false;
     }
 
     public function hasPermission(string $permission): bool
