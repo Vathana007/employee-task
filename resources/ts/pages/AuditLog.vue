@@ -1,5 +1,5 @@
 <template>
-    <AppLayout :title="t('errorLog.title')" :subtitle="t('errorLog.subtitle')">
+    <AppLayout :title="t('auditLog.title')" :subtitle="t('auditLog.subtitle')">
         <div
             v-if="error"
             class="mb-5 bg-red-50 border-l-4 border-red-500 p-4 rounded-lg text-sm text-red-700"
@@ -19,13 +19,13 @@
             ></div>
             <div class="relative z-10">
                 <p class="text-indigo-200 text-sm font-medium mb-1">
-                    {{ t("errorLog.systemHealth") }}
+                    {{ t("auditLog.systemHealth") }}
                 </p>
                 <h1 class="text-2xl sm:text-3xl font-bold mb-2">
-                    {{ t("errorLog.errorMonitoring") }}
+                    {{ t("auditLog.errorMonitoring") }}
                 </h1>
                 <p class="text-indigo-100 text-sm leading-relaxed max-w-lg">
-                    {{ t("errorLog.heroDesc") }}
+                    {{ t("auditLog.heroDesc") }}
                 </p>
             </div>
         </section>
@@ -41,7 +41,7 @@
                     <BarChart3 class="w-5 h-5" />
                 </div>
                 <p class="text-xs text-slate-400">
-                    {{ t("errorLog.totalErrors") }}
+                    {{ t("auditLog.totalErrors") }}
                 </p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">
                     {{ summary.total_errors }}
@@ -57,7 +57,7 @@
                     <AlertCircle class="w-5 h-5" />
                 </div>
                 <p class="text-xs text-slate-400">
-                    {{ t("errorLog.activeErrors") }}
+                    {{ t("auditLog.activeErrors") }}
                 </p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">
                     {{ summary.active_errors }}
@@ -73,7 +73,7 @@
                     <Lock class="w-5 h-5" />
                 </div>
                 <p class="text-xs text-slate-400">
-                    {{ t("errorLog.loginAttempts") }}
+                    {{ t("auditLog.loginAttempts") }}
                 </p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">
                     {{ summary.login_attempts }}
@@ -89,7 +89,7 @@
                     <Globe class="w-5 h-5" />
                 </div>
                 <p class="text-xs text-slate-400">
-                    {{ t("errorLog.uniqueIps") }}
+                    {{ t("auditLog.uniqueIps") }}
                 </p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">
                     {{ summary.unique_ips }}
@@ -108,7 +108,7 @@
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
                 ]"
             >
-                {{ t("errorLog.allErrors") }}
+                {{ t("auditLog.allErrors") }}
             </button>
             <button
                 @click="filterByType('login_attempt')"
@@ -119,7 +119,7 @@
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
                 ]"
             >
-                {{ t("errorLog.loginAttempts") }}
+                {{ t("auditLog.loginAttempts") }}
             </button>
             <button
                 @click="filterByType('system_error')"
@@ -130,7 +130,7 @@
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
                 ]"
             >
-                {{ t("errorLog.systemErrors") }}
+                {{ t("auditLog.systemErrors") }}
             </button>
         </div>
 
@@ -142,7 +142,7 @@
                         {{ t("nav.errorLogs") }}
                     </h2>
                     <p class="text-xs text-slate-400 mt-0.5">
-                        {{ t("errorLog.subtitle") }}
+                        {{ t("auditLog.subtitle") }}
                     </p>
                 </div>
             </div>
@@ -154,27 +154,27 @@
                             <th
                                 class="px-6 py-3 text-left text-xs font-semibold text-slate-700"
                             >
-                                {{ t("errorLog.type") }}
+                                {{ t("auditLog.type") }}
                             </th>
                             <th
                                 class="px-6 py-3 text-left text-xs font-semibold text-slate-700"
                             >
-                                {{ t("errorLog.message") }}
+                                {{ t("auditLog.message") }}
                             </th>
                             <th
                                 class="px-6 py-3 text-left text-xs font-semibold text-slate-700"
                             >
-                                {{ t("errorLog.ipAddress") }}
+                                {{ t("auditLog.ipAddress") }}
                             </th>
                             <th
                                 class="px-6 py-3 text-left text-xs font-semibold text-slate-700"
                             >
-                                {{ t("errorLog.loginAttempts") }}
+                                {{ t("auditLog.loginAttempts") }}
                             </th>
                             <th
                                 class="px-6 py-3 text-left text-xs font-semibold text-slate-700"
                             >
-                                {{ t("errorLog.time") }}
+                                {{ t("auditLog.time") }}
                             </th>
                             <th
                                 class="px-6 py-3 text-left text-xs font-semibold text-slate-700"
@@ -205,7 +205,7 @@
                                 colspan="7"
                                 class="px-6 py-4 text-center text-slate-400 text-sm"
                             >
-                                {{ t("errorLog.noErrors") }}
+                                {{ t("auditLog.noErrors") }}
                             </td>
                         </tr>
                         <tr
@@ -257,13 +257,13 @@
                                     @click="resolveError(err.id)"
                                     class="px-3 py-1 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition text-xs font-medium cursor-pointer"
                                 >
-                                    {{ t("errorLog.resolve") }}
+                                    {{ t("auditLog.resolve") }}
                                 </button>
                                 <span v-else class="text-slate-400 text-xs">
                                     {{
                                         err.status === "resolved"
-                                            ? t("errorLog.resolved")
-                                            : t("errorLog.normalActivity")
+                                            ? t("auditLog.resolved")
+                                            : t("auditLog.normalActivity")
                                     }}
                                 </span>
                             </td>
@@ -313,7 +313,7 @@ const isErrorType = (errorType: string) => {
 
 // Translate log type (falls back to a readable version of the raw value)
 const errorTypeLabel = (errorType: string) => {
-    const key = `errorLog.types.${errorType}`;
+    const key = `auditLog.types.${errorType}`;
     if (te(key)) return t(key);
     return errorType
         .replace(/_/g, " ")
@@ -323,17 +323,17 @@ const errorTypeLabel = (errorType: string) => {
 // Translate known backend messages; unknown messages are shown unchanged
 const messageLabel = (msg: string) => {
     let m = msg.match(/^Profile accessed by user:\s*(.+)$/i);
-    if (m) return t("errorLog.messages.profileAccessed", { name: m[1] });
+    if (m) return t("auditLog.messages.profileAccessed", { name: m[1] });
 
     m = msg.match(/^Login attempt for email:\s*(.+)$/i);
-    if (m) return t("errorLog.messages.loginAttemptEmail", { email: m[1] });
+    if (m) return t("auditLog.messages.loginAttemptEmail", { email: m[1] });
 
     return msg;
 };
 
 // Translate status (active / resolved)
 const statusLabel = (status: string) => {
-    return status === "active" ? t("common.active") : t("errorLog.resolved");
+    return status === "active" ? t("common.active") : t("auditLog.resolved");
 };
 
 const errors = ref<AuditLog[]>([]);
@@ -358,7 +358,7 @@ const loadSummary = async () => {
         summary.value = response.data;
     } catch (e: any) {
         error.value =
-            e.response?.data?.message || t("errorLog.loadSummaryFailed");
+            e.response?.data?.message || t("auditLog.loadSummaryFailed");
     }
 };
 
@@ -370,7 +370,7 @@ const loadAllErrors = async () => {
         selectedType.value = null;
     } catch (e: any) {
         error.value =
-            e.response?.data?.message || t("errorLog.loadErrorsFailed");
+            e.response?.data?.message || t("auditLog.loadErrorsFailed");
     } finally {
         loading.value = false;
     }
@@ -383,7 +383,7 @@ const filterByType = async (type: string) => {
         errors.value = response.data.errors;
         selectedType.value = type;
     } catch (e: any) {
-        error.value = e.response?.data?.message || t("errorLog.filterFailed");
+        error.value = e.response?.data?.message || t("auditLog.filterFailed");
     } finally {
         loading.value = false;
     }
@@ -395,7 +395,7 @@ const resolveError = async (id: number) => {
         loadAllErrors();
         loadSummary();
     } catch (e: any) {
-        error.value = e.response?.data?.message || t("errorLog.resolveFailed");
+        error.value = e.response?.data?.message || t("auditLog.resolveFailed");
     }
 };
 

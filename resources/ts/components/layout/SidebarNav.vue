@@ -22,8 +22,8 @@
 
     <template v-if="isAdmin">
       <p class="px-3 pt-5 mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">{{ t('nav.admin') }}</p>
-      <router-link to="/error-log" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors"
-        :class="$route.path === '/error-log'
+      <router-link to="/audit-log" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors"
+        :class="$route.path === '/audit-log'
           ? 'bg-sky-500 text-white shadow-sm'
           : 'text-slate-500 hover:bg-sky-50 hover:text-sky-600'">
         <AlertCircle class="w-5 h-5 flex-shrink-0" />
@@ -54,5 +54,8 @@ const systemNav = [
   { to: '/settings', labelKey: 'nav.settings', icon: Settings },
 ];
 
-const isAdmin = computed(() => user.value?.role === 'Super Admin');
+const isAdmin = computed(() => {
+  const role = String(user.value?.role ?? '').toLowerCase();
+  return ['admin', 'head', 'super admin', 'super-admin', 'super_admin'].includes(role);
+});
 </script>
